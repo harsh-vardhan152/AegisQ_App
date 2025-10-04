@@ -4,6 +4,7 @@ package com.aegisq.controller;
 import com.aegisq.security.dto.AuthResponse;
 import com.aegisq.security.dto.LoginRequest;
 import com.aegisq.security.dto.SignupRequest;
+import com.aegisq.security.dto.RefreshRequest;
 
 import com.aegisq.security.service.AuthenticationService;
 import jakarta.validation.Valid;
@@ -26,6 +27,11 @@ public class AuthController {
     @PostMapping("/login")
     public ResponseEntity<AuthResponse> login(@Valid @RequestBody LoginRequest request) {
         return ResponseEntity.ok(authenticationService.login(request));
+    }
+
+    @PostMapping("/refresh")
+    public ResponseEntity<AuthResponse> refresh(@Valid @RequestBody RefreshRequest request) {
+        return ResponseEntity.ok(authenticationService.refresh(request.getRefreshToken()));
     }
 
     @GetMapping("/test")

@@ -66,4 +66,9 @@ public class JwtUtils {
                 .parseClaimsJws(token)
                 .getBody();
     }
+
+    // Public helper for debugging: returns parsed Claims or throws JwtException
+    public Claims getAllClaimsFromToken(String token) {
+        return extractClaims(token);
+    }
 }
